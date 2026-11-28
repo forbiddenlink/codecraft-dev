@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.1...v1.3.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **ci:** restore continue-on-error on the coverage test step ([#168](https://github.com/forbiddenlink/codecraft-dev/issues/168)) ([1d51cb5](https://github.com/forbiddenlink/codecraft-dev/commit/1d51cb5b82593a35b86b3852751adeea6c77af79))
+
 ## [1.3.1](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.0...v1.3.1) (2026-11-18)
 
 
