@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.2...v1.3.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update non-major (automerge) ([#172](https://github.com/forbiddenlink/codecraft-dev/issues/172)) ([8fd2b7b](https://github.com/forbiddenlink/codecraft-dev/commit/8fd2b7b2f624163db87ae2f8a557d355e4225e3b))
+
 ## [1.3.2](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.1...v1.3.2) (2026-11-28)
 
 
