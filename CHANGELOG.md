@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.4...v1.4.0) (2026-12-01)
+
+
+### Features
+
+* Build Docket with live section drawing and per-objective checks ([#176](https://github.com/forbiddenlink/codecraft-dev/issues/176)) ([d243dd4](https://github.com/forbiddenlink/codecraft-dev/commit/d243dd48cedb2f4943faca1e7753df99d9655c01))
+
 ## [1.3.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.3...v1.3.4) (2026-12-01)
 
 
