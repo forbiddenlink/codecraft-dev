@@ -97,7 +97,7 @@ export default function EditorOverlay() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2, ease: [0.33, 1, 0.68, 1] }}
-          className="absolute inset-8 panel overflow-hidden"
+          className="absolute inset-8 panel overflow-hidden md:left-[25rem]"
           style={{ zIndex: 1000 }}
         >
           <div className="h-full flex flex-col">

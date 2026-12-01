@@ -1,12 +1,13 @@
 'use client'
 import type { ThreeEvent } from '@react-three/fiber'
 import confetti from 'canvas-confetti'
-import { Bot, CheckCircle2, ChevronLeft, ChevronRight, Code2, Home, Target } from 'lucide-react'
+import { Building2 } from 'lucide-react'
 import React, { useMemo, useRef, useState } from 'react'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import BuildingMenu from '@/components/game/buildings/BuildingMenu'
 import type BuildingPreview from '@/components/game/buildings/BuildingPreview'
 import type HtmlStructureVisualization from '@/components/game/buildings/HtmlStructureVisualization'
+import BuildDocket from '@/components/game/challenges/BuildDocket'
 import FirstChallengeOffer from '@/components/game/challenges/FirstChallengeOffer'
 import HintPanel from '@/components/game/challenges/HintPanel'
 import MasteryDashboard from '@/components/game/challenges/MasteryDashboard'
@@ -181,6 +182,7 @@ const DarkBackground = () => (
 export default function GameWorldClient() {
   const dispatch = useAppDispatch()
   const [challengeIndex, setChallengeIndex] = useState(0)
+  const [buildDrawerOpen, setBuildDrawerOpen] = useState(false)
   const [validationFeedback, setValidationFeedback] = useState<{
     success: boolean
     message: string
@@ -736,17 +738,27 @@ export default function GameWorldClient() {
       `}</style>
 
       {progressSaveError && (
-        <div role="alert" className="fixed bottom-4 left-4 z-[200] max-w-md rounded-lg border border-amber-400 bg-slate-950 p-3 text-sm text-amber-100 shadow-lg">
+        <div
+          role="alert"
+          className="fixed bottom-4 left-4 z-[200] max-w-md rounded-lg border border-amber-400 bg-slate-950 p-3 text-sm text-amber-100 shadow-lg"
+        >
           <p>{progressSaveError}</p>
           {canRetrySave && (
-            <button type="button" className="mt-2 rounded border border-amber-300 px-3 py-2 font-semibold" onClick={retrySaveProgress}>
+            <button
+              type="button"
+              className="mt-2 rounded border border-amber-300 px-3 py-2 font-semibold"
+              onClick={retrySaveProgress}
+            >
               Retry saving progress
             </button>
           )}
         </div>
       )}
       {progressSaveMessage && (
-        <p role="status" className="fixed bottom-4 left-4 z-[200] max-w-md rounded-lg bg-slate-950 p-3 text-sm text-emerald-100 shadow-lg">
+        <p
+          role="status"
+          className="fixed bottom-4 left-4 z-[200] max-w-md rounded-lg bg-slate-950 p-3 text-sm text-emerald-100 shadow-lg"
+        >
           {progressSaveMessage}
         </p>
       )}
@@ -799,133 +811,29 @@ export default function GameWorldClient() {
             )}
             {currentChallenge && (
               <div className="flex max-w-sm flex-col gap-3">
-                <HudPanel>
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--text-muted))]">
-                      <Icon icon={Target} size={12} />
-                      Challenge {challengeIndex + 1} / {availableChallenges.length}
-                    </span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                        currentChallenge.difficulty === 1
-                          ? 'bg-[rgb(var(--success)/0.2)] text-[rgb(var(--success))]'
-                          : currentChallenge.difficulty === 2
-                            ? 'bg-[rgb(var(--energy)/0.2)] text-[rgb(var(--energy))]'
-                            : 'bg-[rgb(var(--error)/0.2)] text-[rgb(var(--error))]'
-                      }`}
-                    >
-                      {currentChallenge.difficulty === 1
-                        ? 'Beginner'
-                        : currentChallenge.difficulty === 2
-                          ? 'Intermediate'
-                          : 'Advanced'}
-                    </span>
-                  </div>
-                  <h2 className="mb-2 text-xl font-semibold tracking-tight text-[rgb(var(--text-primary))]">
-                    {currentChallenge.title}
-                  </h2>
-                  <p className="mb-3 text-sm leading-relaxed text-[rgb(var(--text-secondary))]">
-                    {currentChallenge.description}
-                  </p>
-
-                  {currentChallenge.objectives && currentChallenge.objectives.length > 0 && (
-                    <div className="mb-3">
-                      <h3 className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-[rgb(var(--text-muted))]">
-                        Objectives
-                      </h3>
-                      <ul className="space-y-1.5 text-sm text-[rgb(var(--text-secondary))]">
-                        {currentChallenge.objectives.map((obj, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[rgb(var(--accent-subtle))]" />
-                            <span>{obj}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {validationFeedback && (
-                    <div
-                      className={`mb-3 rounded-[var(--radius-sm)] p-3 text-sm ${
-                        validationFeedback.success
-                          ? 'bg-[rgb(var(--success)/0.15)] text-[rgb(var(--success))]'
-                          : 'bg-[rgb(var(--error)/0.15)] text-[rgb(var(--error))]'
-                      }`}
-                      role="status"
-                      aria-live="polite"
-                    >
-                      {validationFeedback.message}
-                    </div>
-                  )}
-
-                  {placeBuildingCta && (
-                    <div className="mb-3 rounded-[var(--radius-sm)] border border-[rgb(var(--accent-subtle)/0.35)] bg-[rgb(var(--accent)/0.15)] p-3">
-                      <p className="mb-2 text-sm text-[rgb(var(--text-primary))]">
-                        Blueprint unlocked:{' '}
-                        <span className="font-semibold">{placeBuildingCta.name}</span>
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handlePlaceUnlockedBuilding}
-                        className="btn-primary w-full gap-2"
-                      >
-                        <Icon icon={Home} size={15} />
-                        Place {placeBuildingCta.name}
-                      </button>
-                    </div>
-                  )}
-
-                  {placementFeedback && (
-                    <p className="mb-3 text-xs text-[rgb(var(--energy))]" role="status">
-                      {placementFeedback}
-                    </p>
-                  )}
-
-                  {completed.length === 0 && !placeBuildingCta && (
-                    <p className="mb-3 text-xs text-[rgb(var(--text-muted))]">
-                      First mission: write a header, check your solution, then place your Habitat
-                      Module.
-                    </p>
-                  )}
-
-                  <div className="flex flex-col gap-2">
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={handlePrev}
-                        disabled={challengeIndex === 0}
-                        className="btn-secondary flex-1 gap-1 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        <Icon icon={ChevronLeft} size={14} />
-                        Prev
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleNext}
-                        disabled={challengeIndex === availableChallenges.length - 1}
-                        className="btn-secondary flex-1 gap-1 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        Next
-                        <Icon icon={ChevronRight} size={14} />
-                      </button>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleEditorOpen}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[rgb(21_128_61)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[rgb(22_101_52)]"
-                    >
-                      <Icon icon={Code2} size={15} />
-                      Start Coding
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleCheckSolution}
-                      className="btn-primary w-full gap-2"
-                    >
-                      <Icon icon={CheckCircle2} size={15} />
-                      Check Solution
-                    </button>
-                  </div>
+                <BuildDocket
+                  challenge={currentChallenge}
+                  index={challengeIndex}
+                  total={availableChallenges.length}
+                  code={`${code.html}\n${code.css}\n${code.javascript}`}
+                  completed={completed.includes(currentChallenge.id)}
+                  feedback={validationFeedback}
+                  placeCta={placeBuildingCta}
+                  placementFeedback={placementFeedback}
+                  firstMission={completed.length === 0}
+                  pixelMood={pixelMood}
+                  pixelTip={contextualTip}
+                  onPrev={handlePrev}
+                  onNext={handleNext}
+                  onEdit={handleEditorOpen}
+                  onCheck={handleCheckSolution}
+                  onPlace={handlePlaceUnlockedBuilding}
+                  hints={
+                    !completed.includes(currentChallenge.id) ? (
+                      <HintPanel challenge={currentChallenge} variant="tear" />
+                    ) : null
+                  }
+                >
                   <FirstChallengeOffer
                     completed={completed}
                     progress={firstChallengeOffer}
@@ -940,11 +848,7 @@ export default function GameWorldClient() {
                     onShown={markFirstOfferShown}
                     onHide={hideFirstOffer}
                   />
-                </HudPanel>
-
-                {!completed.includes(currentChallenge.id) && (
-                  <HintPanel challenge={currentChallenge} />
-                )}
+                </BuildDocket>
 
                 <MasteryDashboard />
                 <StreakDisplay />
@@ -952,34 +856,23 @@ export default function GameWorldClient() {
             )}
           </div>
 
-          {/* Pixel Dialog - Bottom Left */}
-          <div className="relative z-50 pointer-events-auto md:absolute md:bottom-4 md:left-4">
-            <HudPanel className="max-w-sm">
-              <div className="mb-2 flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] bg-[rgb(var(--accent)/0.2)] text-[rgb(var(--accent-subtle))]">
-                  <Icon icon={Bot} size={16} />
-                </span>
-                <h3 className="text-sm font-semibold text-[rgb(var(--text-primary))]">Pixel</h3>
-              </div>
-              <p className="text-sm leading-relaxed text-[rgb(var(--text-secondary))]">
-                {contextualTip}
-              </p>
-              <div className="mt-2 text-[11px] uppercase tracking-wide text-[rgb(var(--text-muted))]">
-                Mood: {pixelMood}
-              </div>
-            </HudPanel>
-          </div>
-
           {/* Resource HUD - Top Right */}
           <div className="relative z-50 order-first pointer-events-auto md:absolute md:right-4 md:top-4">
-            <HudPanel>
-              <ResourceHUD />
-            </HudPanel>
+            <ResourceHUD />
           </div>
 
-          {/* Building Menu - Bottom Right */}
-          <div className="relative z-50 pointer-events-auto md:absolute md:right-4 md:bottom-4">
-            <BuildingMenu />
+          {/* Build menu: a drawer that opens on demand, so the scene stays clear */}
+          <div className="relative z-50 flex flex-col items-end gap-2 pointer-events-auto md:absolute md:right-4 md:bottom-4">
+            {buildDrawerOpen && <BuildingMenu />}
+            <button
+              type="button"
+              onClick={() => setBuildDrawerOpen((open) => !open)}
+              aria-expanded={buildDrawerOpen}
+              className="panel inline-flex min-h-[44px] items-center gap-2 px-4 font-[family-name:var(--font-display)] text-xs uppercase text-[rgb(var(--text-primary))]"
+            >
+              <Icon icon={Building2} size={15} />[
+              {buildDrawerOpen ? 'Close build menu' : 'Build menu'}]
+            </button>
           </div>
 
           {/* Tutorial Overlay */}
