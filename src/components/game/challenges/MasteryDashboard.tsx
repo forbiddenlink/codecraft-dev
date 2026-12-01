@@ -1,7 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
 import { BarChart3, ChevronDown, FileCode2, Palette, RefreshCw, Zap } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { HudPanel } from '@/components/ui/HudPanel'
 import { Icon } from '@/components/ui/Icon'
@@ -107,7 +107,7 @@ export default function MasteryDashboard({
       <button
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
-        className="mb-2 flex w-full items-center justify-between"
+        className="mb-2 flex min-h-[44px] w-full items-center justify-between"
       >
         <h4 className="flex items-center gap-2 text-sm font-medium text-[rgb(var(--text-primary))]">
           <Icon icon={BarChart3} size={15} className="text-[rgb(var(--accent-subtle))]" />

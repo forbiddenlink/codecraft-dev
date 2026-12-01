@@ -7,27 +7,33 @@
 
 :root {
   /* Background Layers (dark to light) */
-  --bg-base: 10 10 15; /* #0a0a0f - App background */
-  --bg-surface: 18 18 26; /* #12121a - Panels, cards */
-  --bg-elevated: 26 26 36; /* #1a1a24 - Hover, nested */
+  --bg-base: 22 17 13; /* #16110d - Regolith, app background */
+  --bg-surface: 31 25 20; /* #1f1914 - Panels, cards */
+  --bg-elevated: 44 36 29; /* #2c241d - Hover, nested */
   --bg-overlay: 0 0 0; /* For scrim/backdrop */
 
   /* Text Hierarchy */
-  --text-primary: 244 244 245; /* #f4f4f5 - Headings */
-  --text-secondary: 161 161 170; /* #a1a1aa - Body text */
-  --text-muted: 113 113 122; /* #71717a - Hints, captions */
+  --text-primary: 236 227 208; /* #ece3d0 - Dust, 14.7:1 on base */
+  --text-secondary: 181 169 147; /* #b5a993 - Body text, 8.1:1 */
+  --text-muted: 154 143 124; /* #9a8f7c - Hints, captions, 5.6:1 */
 
-  /* Accent — Cosmic Blue (design system), not violet */
-  --accent: 30 58 138; /* #1E3A8A - cosmic blue */
-  --accent-hover: 37 99 235; /* #2563EB - brighter interactive */
-  --accent-subtle: 59 130 246; /* #3B82F6 - info/highlight tint */
+  /* Accent: terracotta. Buttons use --accent (white text 6.75:1); text on dark uses --accent-subtle (7.3:1) */
+  --accent: 154 63 36; /* #9a3f24 */
+  --accent-hover: 176 74 44; /* #b04a2c */
+  --accent-subtle: 232 137 106; /* #e8896a */
+
+  /* Build Docket: paper work orders over the dark scene */
+  --paper: 233 223 201; /* #e9dfc9 */
+  --ink: 33 28 23; /* #211c17, 12.8:1 on paper */
+  --ink-muted: 90 80 67; /* #5a5043, 6.0:1 on paper */
+  --lichen: 63 107 42; /* #3f6b2a, 4.7:1 on paper */
   --energy: 251 191 36; /* #FBBF24 - energy yellow */
 
   /* Semantic Colors */
-  --success: 34 197 94; /* #22c55e - green-500 */
+  --success: 134 184 98; /* #86b862 - lichen, on dark */
   --warning: 234 179 8; /* #eab308 - yellow-500 */
   --error: 239 68 68; /* #ef4444 - red-500 */
-  --info: 59 130 246; /* #3b82f6 - blue-500 */
+  --info: 232 137 106; /* terracotta tint; blue is not part of this palette */
 
   /* Surface System */
   --radius-sm: 6px;
@@ -68,7 +74,8 @@
   --color-info: rgb(var(--info));
 
   /* Typography */
-  --font-sans: var(--font-space-grotesk), "Segoe UI", sans-serif;
+  --font-sans: var(--font-hanken-grotesk), "Segoe UI", sans-serif;
+  --font-display: var(--font-chivo-mono), "JetBrains Mono", monospace;
   --font-mono: var(--font-jetbrains-mono), "Fira Code", monospace;
 
   /* Spacing (8px base) */
@@ -91,6 +98,13 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
 }
 
 /* =============================================================================
@@ -367,4 +381,154 @@ body {
 
 html[data-app-ready] .static-hero-text {
   opacity: 0;
+}
+
+/* =============================================================================
+   BUILD DOCKET: paper work order stapled to the HUD
+   ============================================================================= */
+
+.docket {
+  position: relative;
+  background-color: rgb(var(--paper));
+  /* Paper grain on the docket only */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color: rgb(var(--ink));
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+.docket::before {
+  /* the staple */
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 22px;
+  height: 5px;
+  margin-left: -11px;
+  background: rgb(var(--ink-muted));
+  border-radius: 1px;
+}
+.docket-tag {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-muted));
+}
+.docket-row {
+  border-top: 1px dashed rgb(var(--ink) / 0.35);
+}
+.docket-punch {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid rgb(var(--ink));
+  border-radius: 50%;
+  background: transparent;
+}
+.docket-punch[data-met="true"] {
+  background: rgb(var(--lichen));
+  border-color: rgb(var(--lichen));
+  box-shadow: inset 0 0 0 3px rgb(var(--paper));
+}
+.docket-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1.5px solid rgb(var(--ink));
+  color: rgb(var(--ink));
+  background: transparent;
+}
+.docket-btn:hover {
+  background: rgb(var(--ink) / 0.08);
+}
+.docket-btn[data-primary="true"] {
+  background: rgb(var(--accent));
+  border-color: rgb(var(--accent));
+  color: #fff;
+}
+.docket-btn[data-primary="true"]:hover {
+  background: rgb(var(--accent-hover));
+}
+.docket-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.docket-btn:focus-visible,
+.docket-link:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 2px;
+}
+.docket-link {
+  min-height: 44px;
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: rgb(var(--ink-muted));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.docket-link:disabled {
+  opacity: 0.4;
+  text-decoration: none;
+}
+/* Tear-off hint strip, cut from the bottom of the docket */
+.docket-tear {
+  border-top: 2px dashed rgb(var(--ink) / 0.55);
+  background: rgb(var(--ink) / 0.06);
+}
+
+.section-drawing {
+  color: rgb(var(--ink));
+}
+.section-drawing-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+}
+.section-drawing-ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ink-in 400ms var(--ease-out) both;
+  animation-delay: var(--ink-delay, 0ms);
+}
+.section-drawing[data-lifted="true"] {
+  animation: drawing-lift 900ms var(--ease-out) both;
+  color: rgb(var(--lichen));
+}
+@keyframes ink-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes drawing-lift {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-8px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-drawing-ink,
+  .section-drawing[data-lifted="true"] {
+    animation: none;
+  }
 }

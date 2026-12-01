@@ -21,28 +21,28 @@ export function StaticHero() {
   return (
     <div
       aria-hidden="true"
-      className="static-hero pointer-events-none fixed inset-0 flex items-center justify-center bg-[#0f172a] px-6"
+      className="static-hero pointer-events-none fixed inset-0 flex items-center justify-center bg-[#16110d] px-6"
     >
       <div className="static-hero-text max-w-xl text-center transition-opacity duration-500">
-        <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#9a8f7c]">
           Planet Codex-7
         </p>
-        <p className="mb-4 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        <p className="mb-4 text-4xl font-[family-name:var(--font-display)] font-semibold leading-tight tracking-tight text-[#ece3d0] sm:text-5xl">
           CodeCraft: Galactic Developer
         </p>
-        <p className="text-base leading-relaxed text-white/70">
-          Build a galactic colony by writing real HTML, CSS, and JavaScript.
+        <p className="text-base leading-relaxed text-[#b5a993]">
+          Build a galactic colony by writing real HTML and CSS.
         </p>
         {snippet && (
           <div className="mt-8 text-left">
             <pre
               data-testid="hero-snippet"
-              className="overflow-hidden rounded-lg border border-white/10 bg-black/30 p-4 font-mono text-xs leading-relaxed text-sky-200"
+              className="overflow-hidden rounded-lg border border-white/10 bg-black/30 p-4 font-mono text-xs leading-relaxed text-[#e8896a]"
             >
               {snippet}
             </pre>
             {buildingName && (
-              <p className="mt-3 text-center text-xs uppercase tracking-[0.2em] text-amber-200/80">
+              <p className="mt-3 text-center text-xs uppercase tracking-[0.2em] text-[#e8896a]">
                 Your code builds: {buildingName}
               </p>
             )}

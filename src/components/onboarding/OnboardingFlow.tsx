@@ -1,6 +1,5 @@
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
 import type { LucideIcon } from 'lucide-react'
 import {
   Bot,
@@ -13,6 +12,7 @@ import {
   Trophy,
   UserRound,
 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { WELCOME_TUTORIAL } from '@/data/tutorialData'
@@ -48,7 +48,7 @@ export default function OnboardingFlow() {
         id: 'welcome',
         title: 'Welcome to CodeCraft',
         description:
-          'Build a galactic colony by writing real HTML, CSS, and JavaScript. Your first structures rise on Planet Codex-7.',
+          'Build a galactic colony by writing real HTML and CSS. Your first structures rise on Planet Codex-7.',
         icon: Rocket,
       },
       {
@@ -144,7 +144,7 @@ export default function OnboardingFlow() {
     <AnimatePresence>
       <motion.section
         aria-label="CodeCraft introduction"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center p-3 sm:p-5"
+        className="pointer-events-none fixed inset-x-0 top-[72px] z-40 flex justify-center p-3 md:bottom-0 md:top-auto md:p-5"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 24 }}
@@ -152,7 +152,7 @@ export default function OnboardingFlow() {
       >
         <div className="pointer-events-auto w-full max-w-md rounded-[var(--radius-lg)] border border-white/[0.12] bg-[rgb(var(--bg-surface)/0.97)] p-5 shadow-[var(--shadow-lg)]">
           <div className="mb-3 flex items-center justify-between gap-4">
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-[rgb(var(--text-secondary))]">
               <span className="font-medium uppercase tracking-[0.2em]">CodeCraft</span>
               <span className="mx-2" aria-hidden="true">
                 /
@@ -162,7 +162,7 @@ export default function OnboardingFlow() {
             <button
               type="button"
               onClick={completeOnboarding}
-              className="focus-ring rounded text-sm text-white/70 transition-colors hover:text-white"
+              className="focus-ring min-h-[44px] rounded px-2 text-sm text-white/70 transition-colors hover:text-white"
             >
               Skip introduction
             </button>
@@ -170,7 +170,7 @@ export default function OnboardingFlow() {
 
           <div className="mb-4 h-1 overflow-hidden rounded-full bg-white/10">
             <motion.div
-              className="h-full bg-gradient-to-r from-[rgb(var(--accent))] to-[rgb(var(--energy))]"
+              className="h-full bg-gradient-to-r from-[rgb(var(--accent))] to-[rgb(var(--accent-subtle))]"
               initial={false}
               animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
               transition={{ duration: 0.35 }}
@@ -187,7 +187,7 @@ export default function OnboardingFlow() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgb(var(--accent-subtle)/0.25)] bg-[rgb(var(--accent)/0.2)] text-[rgb(var(--accent-subtle))]">
                 <Icon icon={currentStepData.icon} size={22} strokeWidth={1.5} />
               </span>
-              <h2 className="text-xl font-semibold tracking-tight text-white">
+              <h2 className="text-xl font-semibold tracking-tight text-[rgb(var(--text-primary))]">
                 {currentStepData.title}
               </h2>
             </div>
