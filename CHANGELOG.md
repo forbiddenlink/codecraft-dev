@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.3...v1.3.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** raise glob override floor to 14.0.6 ([#174](https://github.com/forbiddenlink/codecraft-dev/issues/174)) ([32b9d9d](https://github.com/forbiddenlink/codecraft-dev/commit/32b9d9d1c8e3a525eeb3a6ebfb572d5411a357bf))
+
 ## [1.3.3](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.2...v1.3.3) (2026-12-01)
 
 
