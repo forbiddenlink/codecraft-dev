@@ -33,7 +33,7 @@ export const WELCOME_TUTORIAL: Tutorial = {
       id: 'welcome-step-1',
       title: 'Welcome, Commander',
       description:
-        'CodeCraft teaches web development by building a space colony. You write real HTML and CSS — then place structures that power your outpost.',
+        'CodeCraft teaches web development by building a space colony. You write real HTML and CSS, then place structures that power your outpost.',
       pixelDialogue:
         "I'm Pixel, your AI companion. Clear challenges to unlock buildings, then place them on the ground.",
       focusArea: TutorialStepTypes.FOCUS_AREA.GAME,
