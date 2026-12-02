@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.0...v1.4.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** patch transitive minimatch, terser and ws ([#178](https://github.com/forbiddenlink/codecraft-dev/issues/178)) ([d365d55](https://github.com/forbiddenlink/codecraft-dev/commit/d365d5555e685226360f35bbbfe70b1b6ef020bc))
+
 ## [1.4.0](https://github.com/forbiddenlink/codecraft-dev/compare/v1.3.4...v1.4.0) (2026-12-01)
 
 
