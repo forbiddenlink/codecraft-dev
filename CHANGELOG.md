@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.1...v1.4.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn floor for GHSA-ghv9-86vm-4v8m ([#180](https://github.com/forbiddenlink/codecraft-dev/issues/180)) ([688979b](https://github.com/forbiddenlink/codecraft-dev/commit/688979b15df80966045c616752ae7bf93858dc20))
+
 ## [1.4.1](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.0...v1.4.1) (2026-12-02)
 
 
