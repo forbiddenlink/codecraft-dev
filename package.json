@@ -119,7 +119,7 @@
       "ajv": ">=6.14.0 <9",
       "minimatch": ">=11.0.8 <12",
       "@tootallnate/once": ">=3.0.1 <4",
-      "dompurify": ">=3.4.17 <4",
+      "dompurify": ">=3.5.0 <4",
       "@vitest/mocker": ">=4.1.12 <5",
       "sharp": ">=0.35.0 <1",
       "flatted": ">=3.4.2 <4",
