@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.3...v1.4.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to the patched release ([#187](https://github.com/forbiddenlink/codecraft-dev/issues/187)) ([28a8e11](https://github.com/forbiddenlink/codecraft-dev/commit/28a8e11aa0b615d0d218b93679fa726b659aded8))
+* **release:** request workflows permission on the release app token ([#185](https://github.com/forbiddenlink/codecraft-dev/issues/185)) ([5f12de2](https://github.com/forbiddenlink/codecraft-dev/commit/5f12de27da552007ce180ef5e25eadfba82b5043))
+
 ## [1.4.3](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.2...v1.4.3) (2026-12-06)
 
 
