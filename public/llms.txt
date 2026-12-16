@@ -1,25 +1,14 @@
 # CodeCraft: Galactic Developer
 
-> Build a space colony by writing real HTML, CSS, and JavaScript.
+> Build a space colony by writing real HTML, CSS and JavaScript.
 
-CodeCraft is an educational coding game. Learners write real front-end code in-browser and see it materialize as structures in a 3D space colony.
+CodeCraft is an educational coding game. Learners write real front-end code in the browser and see it materialize as structures in a 3D space colony. It is aimed at beginner and intermediate web developers.
 
-## Site
+## Play
+- [Home](https://codecraft-dev-one.vercel.app/): the colony and challenges
+- [Playground](https://codecraft-dev-one.vercel.app/playground): a free-form coding workspace
 
-- Home (colony + challenges): https://codecraft-dev-one.vercel.app/
-- Playground: https://codecraft-dev-one.vercel.app/playground
-- Privacy: https://codecraft-dev-one.vercel.app/privacy
-- Terms: https://codecraft-dev-one.vercel.app/terms
-- Source: https://github.com/forbiddenlink/codecraft-dev
-
-## Product facts
-
-- Audience: beginners and intermediate web developers learning HTML, CSS, and JavaScript through gameplay
-- Core loop: pick a challenge → write code in Monaco → check solution → unlock colony rewards
-- Stack: Next.js App Router, React 19, Monaco, React Three Fiber, Redux Toolkit
-
-## Optional docs for agents
-
-- Environment template: /.env.example (repo)
-- Sitemap: /sitemap.xml
-- Robots: /robots.txt
+## Optional
+- [Privacy](https://codecraft-dev-one.vercel.app/privacy): how data is handled
+- [Terms](https://codecraft-dev-one.vercel.app/terms): terms of use
+- [Source on GitHub](https://github.com/forbiddenlink/codecraft-dev): code and README
