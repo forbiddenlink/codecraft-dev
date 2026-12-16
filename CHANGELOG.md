@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.5](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.4...v1.4.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#190](https://github.com/forbiddenlink/codecraft-dev/issues/190)) ([9a6a1a8](https://github.com/forbiddenlink/codecraft-dev/commit/9a6a1a8bacf93aab41e999edb1e52f06fdf532b0))
+* **seo:** give llms.txt real markdown links ([#188](https://github.com/forbiddenlink/codecraft-dev/issues/188)) ([c091824](https://github.com/forbiddenlink/codecraft-dev/commit/c091824e5faa22147b0bfcce24fa1d9e0222fb6b))
+
 ## [1.4.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.3...v1.4.4) (2026-12-07)
 
 
