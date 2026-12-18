@@ -4,7 +4,7 @@
  */
 
 import confetti from 'canvas-confetti'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { getAchievementIcon } from '@/components/ui/achievementIcons'
 import { Icon } from '@/components/ui/Icon'
 
@@ -64,28 +64,19 @@ export function AchievementUnlock({
   const [isAnimating, setIsAnimating] = useState(false)
 
   const config = rarityConfig[achievement.rarity]
+  const { rarity } = achievement
+  const { particles } = config
 
+  // Keep the latest onClose in a ref so handleClose (and the mount effect that
+  // depends on it) stays stable when the parent passes a new callback each render.
+  const onCloseRef = useRef(onClose)
   useEffect(() => {
-    // Entrance animation
-    setTimeout(() => setIsVisible(true), 100)
-    setTimeout(() => setIsAnimating(true), 200)
+    onCloseRef.current = onClose
+  }, [onClose])
 
-    // Trigger confetti
-    triggerConfetti()
-
-    // Auto-close
-    if (autoCloseDelay > 0) {
-      const timer = setTimeout(() => {
-        handleClose()
-      }, autoCloseDelay)
-
-      return () => clearTimeout(timer)
-    }
-  }, [])
-
-  const triggerConfetti = () => {
-    const colors = [config.particles, '#FFFFFF']
-    const particleCount = achievement.rarity === 'legendary' ? 150 : 100
+  const triggerConfetti = useCallback(() => {
+    const colors = [particles, '#FFFFFF']
+    const particleCount = rarity === 'legendary' ? 150 : 100
 
     // Center burst
     confetti({
@@ -96,7 +87,7 @@ export function AchievementUnlock({
     })
 
     // Side bursts for legendary
-    if (achievement.rarity === 'legendary') {
+    if (rarity === 'legendary') {
       setTimeout(() => {
         confetti({
           particleCount: 50,
@@ -117,25 +108,61 @@ export function AchievementUnlock({
         })
       }, 400)
     }
-  }
+  }, [particles, rarity])
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsVisible(false)
-    setTimeout(onClose, 300)
-  }
+    setTimeout(() => onCloseRef.current(), 300)
+  }, [])
+
+  useEffect(() => {
+    // Entrance animation
+    setTimeout(() => setIsVisible(true), 100)
+    setTimeout(() => setIsAnimating(true), 200)
+
+    // Trigger confetti
+    triggerConfetti()
+
+    // Auto-close
+    if (autoCloseDelay > 0) {
+      const timer = setTimeout(() => {
+        handleClose()
+      }, autoCloseDelay)
+
+      return () => clearTimeout(timer)
+    }
+  }, [autoCloseDelay, handleClose, triggerConfetti])
+
+  // Keyboard users can dismiss the overlay with Escape.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handleClose()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [handleClose])
 
   return (
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ${
         isVisible ? 'bg-black/80 backdrop-blur-sm' : 'bg-transparent'
       }`}
-      onClick={handleClose}
     >
+      {/* Backdrop: a real button so click-to-dismiss is keyboard/AT accessible */}
+      <button
+        type="button"
+        aria-label="Close achievement"
+        tabIndex={-1}
+        className="absolute inset-0 cursor-default"
+        onClick={handleClose}
+      />
       <div
-        className={`max-w-md w-full transition-all duration-500 ${
+        role="dialog"
+        aria-modal="true"
+        aria-label="Achievement unlocked"
+        className={`z-10 max-w-md w-full transition-all duration-500 ${
           isAnimating ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
         }`}
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Glow Effect */}
         <div
@@ -204,6 +231,7 @@ export function AchievementUnlock({
 
             {/* Close Button */}
             <button
+              type="button"
               onClick={handleClose}
               className={`w-full py-3 bg-gradient-to-r ${config.gradient} hover:opacity-90 text-white rounded-lg font-bold text-lg transition-opacity`}
             >
