@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.6](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.5...v1.4.6) (2026-12-19)
+
+
+### Bug Fixes
+
+* **lint:** resolve biome errors in AchievementUnlock and vitest config ([#193](https://github.com/forbiddenlink/codecraft-dev/issues/193)) ([ef62364](https://github.com/forbiddenlink/codecraft-dev/commit/ef62364cac765197cb5055cc181d8599055a9897))
+
 ## [1.4.5](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.4...v1.4.5) (2026-12-16)
 
 
