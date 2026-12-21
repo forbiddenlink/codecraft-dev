@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.7](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.6...v1.4.7) (2026-12-21)
+
+
+### Bug Fixes
+
+* **editor:** isolate live preview in opaque-origin sandbox ([#197](https://github.com/forbiddenlink/codecraft-dev/issues/197)) ([841f07e](https://github.com/forbiddenlink/codecraft-dev/commit/841f07e982f6a18e8c739c9e5075ddda351a9a43))
+
 ## [1.4.6](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.5...v1.4.6) (2026-12-19)
 
 
