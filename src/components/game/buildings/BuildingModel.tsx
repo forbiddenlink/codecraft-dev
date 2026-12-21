@@ -2,8 +2,10 @@
 import { animated, useSpring } from '@react-spring/three'
 import { Box, Cylinder, RoundedBox, Sphere, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import { Color, type Group, type MeshStandardMaterial } from 'three'
+import { BUILDING_KIT, kitModelUrl } from './buildingKit'
+import KitBuildingModel, { KitErrorBoundary } from './KitBuildingModel'
 
 // Building model types based on HTML elements
 export type BuildingModelType =
@@ -45,6 +47,10 @@ interface BuildingModelProps {
   isActive?: boolean
   textContent?: string
   isError?: boolean
+  /** Upgrade level; picks the kit model for that level. Clamped to the levels the kit has. */
+  level?: number
+  /** false renders the primitive shapes only (the pre-kit look). */
+  useKitModel?: boolean
   onClick?: () => void
 }
 
@@ -59,6 +65,8 @@ export default function BuildingModel({
   isActive = true,
   textContent,
   isError = false,
+  level = 1,
+  useKitModel = true,
   onClick,
 }: BuildingModelProps) {
   const groupRef = useRef<Group>(null)
@@ -108,7 +116,7 @@ export default function BuildingModel({
 
   // Handle animations
   useFrame((state) => {
-    if (!groupRef.current || !materialRef.current) return
+    if (!groupRef.current) return
 
     const time = state.clock.getElapsedTime()
 
@@ -117,8 +125,8 @@ export default function BuildingModel({
       applyAnimation(groupRef.current, styles.animation, time)
     }
 
-    // Animate energy systems for active buildings
-    if (isActive && elementType === 'generator') {
+    // Animate energy systems for active buildings (kit models pulse their own glow)
+    if (isActive && elementType === 'generator' && materialRef.current) {
       materialRef.current.emissiveIntensity =
         0.2 + Math.sin(time * 2) * 0.1 * properties.energyLevel
     }
@@ -345,6 +353,9 @@ export default function BuildingModel({
     }
   }, [elementType, properties, emissiveIntensity])
 
+  const kit = useKitModel ? BUILDING_KIT[elementType] : undefined
+  const kitUrl = kit ? kitModelUrl(elementType, level) : null
+
   return (
     <animated.group
       ref={groupRef}
@@ -360,12 +371,35 @@ export default function BuildingModel({
       onClick={onClick}
     >
       {/* Error effect */}
-      <animated.group scale={errorPulse.to((p) => 1 + p * 0.05)}>{BuildingShape}</animated.group>
+      <animated.group scale={errorPulse.to((p) => 1 + p * 0.05)}>
+        {kit && kitUrl ? (
+          // The primitive shape shows while the model loads and stays if it fails to load.
+          <KitErrorBoundary key={kitUrl} fallback={BuildingShape}>
+            <Suspense fallback={BuildingShape}>
+              <KitBuildingModel
+                url={kitUrl}
+                size={kit.size}
+                width={properties.width}
+                height={properties.height}
+                depth={properties.depth}
+                color={properties.color}
+                opacity={styles.opacity ?? 1}
+                emissiveIntensity={emissiveIntensity}
+                isActive={isActive}
+                pulseEnergy={isActive && elementType === 'generator'}
+              />
+            </Suspense>
+          </KitErrorBoundary>
+        ) : (
+          BuildingShape
+        )}
+      </animated.group>
 
       {/* Text content if provided */}
       {textContent && (
         <Text
-          position={[0, properties.height * 0.6, properties.depth * 0.6]}
+          // Kit models rest on the ground and reach full height, so their label goes above the roof.
+          position={[0, properties.height * (kitUrl ? 1.25 : 0.6), properties.depth * 0.6]}
           fontSize={0.3}
           color={properties.textColor}
           anchorX="center"
