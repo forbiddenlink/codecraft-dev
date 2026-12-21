@@ -11,6 +11,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import BuildingGrid from '@/components/game/buildings/BuildingGrid'
 import BuildingPreview from '@/components/game/buildings/BuildingPreview'
 import HtmlStructureVisualization from '@/components/game/buildings/HtmlStructureVisualization'
+import { KitWarmup } from '@/components/game/buildings/KitBuildingModel'
 import PlacedBuildings from '@/components/game/buildings/PlacedBuildings'
 import CameraFocusManager from '@/components/game/camera/CameraFocusManager'
 import CelebrationSparkles from '@/components/game/celebrations/CelebrationSparkles'
@@ -242,6 +243,9 @@ export default function GameCanvas({
 
               <group name="section-buildings" position={[-10, 0, 0]}>
                 <PlacedBuildings />
+                <Suspense fallback={null}>
+                  <KitWarmup />
+                </Suspense>
                 {isBuildModeActive && selectedBuildingTemplateId && (
                   <BuildingPreview {...buildingPreviewProps} />
                 )}
