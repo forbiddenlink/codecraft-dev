@@ -1,7 +1,9 @@
 'use client'
 
 import { motion } from 'motion/react'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+
+import { buildPreviewDocument, parsePreviewMessage } from './previewDocument'
 
 interface CodePreviewProps {
   html: string
@@ -14,85 +16,30 @@ export function CodePreview({ html, css, javascript, isVisible = true }: CodePre
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const [error, setError] = useState<string | null>(null)
 
+  // The frame has an opaque origin, so the parent origin is injected into the child and
+  // read only on the client to keep server and client markup identical.
+  const [parentOrigin, setParentOrigin] = useState('')
   useEffect(() => {
-    if (!iframeRef.current) return
+    setParentOrigin(window.location.origin)
+  }, [])
 
-    try {
-      const iframe = iframeRef.current
-      const document = iframe.contentDocument || iframe.contentWindow?.document
+  const srcDoc = useMemo(
+    () => (parentOrigin ? buildPreviewDocument(html, css, javascript, parentOrigin) : ''),
+    [html, css, javascript, parentOrigin]
+  )
 
-      if (!document) return
+  // A new document means a fresh run, so drop the previous run's error.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: srcDoc is the trigger, not a read value
+  useEffect(() => {
+    setError(null)
+  }, [srcDoc])
 
-      // Create complete HTML document
-      const fullHtml = `
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <style>
-            /* Reset styles */
-            * {
-              margin: 0;
-              padding: 0;
-              box-sizing: border-box;
-            }
-
-            body {
-              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-              padding: 16px;
-              background: #f5f5f5;
-            }
-
-            /* User CSS */
-            ${css}
-          </style>
-        </head>
-        <body>
-          ${html}
-          <script>
-            // Error handling
-            window.onerror = function(msg, url, lineNo, columnNo, error) {
-              window.parent.postMessage({
-                type: 'error',
-                message: msg,
-                lineNo: lineNo,
-                columnNo: columnNo
-              }, '*');
-              return false;
-            };
-
-            // User JavaScript
-            try {
-              ${javascript}
-            } catch (error) {
-              window.parent.postMessage({
-                type: 'error',
-                message: error.message,
-                stack: error.stack
-              }, '*');
-            }
-          </script>
-        </body>
-        </html>
-      `
-
-      document.open()
-      document.write(fullHtml)
-      document.close()
-
-      setError(null)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error occurred')
-    }
-  }, [html, css, javascript])
-
-  // Listen for errors from iframe
+  // Accept errors only from our own preview frame, and only in the expected shape.
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (event.data.type === 'error') {
-        setError(`JavaScript Error: ${event.data.message}`)
-      }
+      if (event.source !== iframeRef.current?.contentWindow) return
+      const parsed = parsePreviewMessage(event.data)
+      if (parsed) setError(`JavaScript Error: ${parsed.message}`)
     }
 
     window.addEventListener('message', handleMessage)
@@ -133,7 +80,8 @@ export function CodePreview({ html, css, javascript, isVisible = true }: CodePre
         <iframe
           ref={iframeRef}
           title="Code Preview"
-          sandbox="allow-scripts allow-same-origin"
+          sandbox="allow-scripts"
+          srcDoc={srcDoc}
           className="w-full h-full border-0"
         />
 
