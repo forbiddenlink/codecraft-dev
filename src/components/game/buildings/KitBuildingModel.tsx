@@ -1,11 +1,11 @@
 'use client'
 import type { SpringValue } from '@react-spring/three'
 import { useGLTF } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Component, type ReactNode, useEffect, useMemo, useRef } from 'react'
 import {
   type Color,
-  type Group,
+  Group,
   type Material,
   Mesh,
   type MeshStandardMaterial,
@@ -144,6 +144,58 @@ export default function KitBuildingModel({
       </group>
     </group>
   )
+}
+
+/**
+ * Compiles the kit's shader programs while the player is still reading, so the first building
+ * placed does not stall on program linking. Measured on a cold cache at 6x CPU throttle, the
+ * first placement could freeze one frame for about 2 s without this. Clones mirror the
+ * per-instance settings that change the program (shadows, accent tone mapping); compileAsync
+ * uses the live scene's lights so the cached programs match the ones rendering will ask for.
+ */
+export function KitWarmup() {
+  const gltfs = useGLTF(kitPreloadUrls(), USE_DRACO, USE_MESHOPT)
+  const gl = useThree((s) => s.gl)
+  const camera = useThree((s) => s.camera)
+  const scene = useThree((s) => s.scene)
+
+  useEffect(() => {
+    let cancelled = false
+    const group = new Group()
+    const mats: Material[] = []
+    for (const { scene: model } of gltfs) {
+      const clone = model.clone(true)
+      clone.traverse((obj: Object3D) => {
+        if (!(obj instanceof Mesh)) return
+        obj.castShadow = true
+        obj.receiveShadow = true
+        const cloneMat = (m: Material): Material => {
+          const c = m.clone()
+          if (c.name === 'accent') c.toneMapped = false
+          mats.push(c)
+          return c
+        }
+        const src = obj.material as Material | Material[]
+        obj.material = Array.isArray(src) ? src.map(cloneMat) : cloneMat(src)
+      })
+      group.add(clone)
+    }
+    const run = () => {
+      if (!cancelled) gl.compileAsync(group, camera, scene).catch(() => {})
+    }
+    const idle = typeof window.requestIdleCallback === 'function'
+    const handle = idle
+      ? window.requestIdleCallback(run, { timeout: 2000 })
+      : window.setTimeout(run, 0)
+    return () => {
+      cancelled = true
+      if (idle) window.cancelIdleCallback(handle)
+      else window.clearTimeout(handle)
+      for (const m of mats) m.dispose()
+    }
+  }, [gltfs, gl, camera, scene])
+
+  return null
 }
 
 /** Falls back to the primitive shape when a model fails to load or parse. */
