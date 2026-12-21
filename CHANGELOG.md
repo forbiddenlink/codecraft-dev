@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.7...v1.5.0) (2026-12-21)
+
+
+### Features
+
+* **buildings:** render colony buildings from a glTF kit ([#200](https://github.com/forbiddenlink/codecraft-dev/issues/200)) ([061b9d4](https://github.com/forbiddenlink/codecraft-dev/commit/061b9d4a4b196cf13ae6a2d44e76a7a554a5b06d))
+
 ## [1.4.7](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.6...v1.4.7) (2026-12-21)
 
 
