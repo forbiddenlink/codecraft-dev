@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.1](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.0...v1.5.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump next to 16.5.3 (Dec 15 security release) ([#204](https://github.com/forbiddenlink/codecraft-dev/issues/204)) ([3184587](https://github.com/forbiddenlink/codecraft-dev/commit/318458751e6260c0109c85a77521bcb424fb7392))
+* **deps:** move jsdom to 31.3 so parse5 reaches 8.1.1 ([#205](https://github.com/forbiddenlink/codecraft-dev/issues/205)) ([3ffc03c](https://github.com/forbiddenlink/codecraft-dev/commit/3ffc03cc38d1cc2f06aac46d47caadf25dfc47df))
+
+
+### Performance Improvements
+
+* **buildings:** precompile kit shaders before the first placement ([#202](https://github.com/forbiddenlink/codecraft-dev/issues/202)) ([e7b3e27](https://github.com/forbiddenlink/codecraft-dev/commit/e7b3e2707f8f75a64330f4f625da2ad118e971bd))
+
 ## [1.5.0](https://github.com/forbiddenlink/codecraft-dev/compare/v1.4.7...v1.5.0) (2026-12-21)
 
 
