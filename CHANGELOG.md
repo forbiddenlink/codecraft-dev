@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.2](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.1...v1.5.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** move partykit to devDependencies ([#208](https://github.com/forbiddenlink/codecraft-dev/issues/208)) ([bf136dd](https://github.com/forbiddenlink/codecraft-dev/commit/bf136dd8c0cd5224c49efcff0dcb1a5195481e2d))
+* **deps:** raise domutils to the patched 4.1 release ([#210](https://github.com/forbiddenlink/codecraft-dev/issues/210)) ([a155845](https://github.com/forbiddenlink/codecraft-dev/commit/a155845cec89d705de37e03e94cfca95daa504c0))
+
 ## [1.5.1](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.0...v1.5.1) (2026-12-22)
 
 
