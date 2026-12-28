@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.2...v1.5.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **execute:** refuse code runs when the rate limiter key is missing ([#211](https://github.com/forbiddenlink/codecraft-dev/issues/211)) ([8ba12d1](https://github.com/forbiddenlink/codecraft-dev/commit/8ba12d17f587007a38f765ac3ea16ef4e42b329e))
+
 ## [1.5.2](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.1...v1.5.2) (2026-12-24)
 
 
