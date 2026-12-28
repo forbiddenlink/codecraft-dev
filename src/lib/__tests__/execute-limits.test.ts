@@ -4,12 +4,16 @@ import {
   MAX_CODE_BYTES,
   MAX_CPU_TIME_SECONDS,
   MAX_MEMORY_KB,
+  missingRunnerConfig,
   readRunLimits,
 } from '@/lib/execute-limits'
 
 describe('clampExecutionLimits', () => {
   it('uses defaults when the client sends nothing', () => {
-    expect(clampExecutionLimits(undefined, undefined)).toEqual({ cpuTimeLimit: 5, memoryLimit: 128000 })
+    expect(clampExecutionLimits(undefined, undefined)).toEqual({
+      cpuTimeLimit: 5,
+      memoryLimit: 128000,
+    })
   })
 
   it('caps client-requested limits at the server maximum', () => {
@@ -25,7 +29,10 @@ describe('clampExecutionLimits', () => {
 
   it('falls back to defaults for zero, negative and non-numeric values', () => {
     expect(clampExecutionLimits(-1, 0)).toEqual({ cpuTimeLimit: 5, memoryLimit: 128000 })
-    expect(clampExecutionLimits('10' as unknown as number, Number.NaN)).toEqual({ cpuTimeLimit: 5, memoryLimit: 128000 })
+    expect(clampExecutionLimits('10' as unknown as number, Number.NaN)).toEqual({
+      cpuTimeLimit: 5,
+      memoryLimit: 128000,
+    })
   })
 
   it('exposes a code size cap', () => {
@@ -41,15 +48,25 @@ describe('readRunLimits', () => {
 
   it('reads positive integers from env', () => {
     expect(
-      readRunLimits({ EXECUTE_PER_IP_PER_MINUTE: '5', EXECUTE_PER_IP_BURST: '8', EXECUTE_SITE_PER_HOUR: '100' })
+      readRunLimits({
+        EXECUTE_PER_IP_PER_MINUTE: '5',
+        EXECUTE_PER_IP_BURST: '8',
+        EXECUTE_SITE_PER_HOUR: '100',
+      })
     ).toEqual({ perIpPerMinute: 5, perIpBurst: 8, perIpPerHour: 25, sitePerHour: 100 })
   })
 
   it('ignores zero, negative, fractional and junk values', () => {
     expect(
-      readRunLimits({ EXECUTE_PER_IP_PER_MINUTE: '0', EXECUTE_PER_IP_BURST: '-4', EXECUTE_SITE_PER_HOUR: '1.5' })
+      readRunLimits({
+        EXECUTE_PER_IP_PER_MINUTE: '0',
+        EXECUTE_PER_IP_BURST: '-4',
+        EXECUTE_SITE_PER_HOUR: '1.5',
+      })
     ).toEqual({ ...DEFAULT_RUN_LIMITS, perIpPerHour: 150 })
-    expect(readRunLimits({ EXECUTE_SITE_PER_HOUR: 'lots' }).sitePerHour).toBe(DEFAULT_RUN_LIMITS.sitePerHour)
+    expect(readRunLimits({ EXECUTE_SITE_PER_HOUR: 'lots' }).sitePerHour).toBe(
+      DEFAULT_RUN_LIMITS.sitePerHour
+    )
   })
 })
 
@@ -66,5 +83,29 @@ describe('per-IP hourly cap', () => {
 
   it('follows the site cap when only the site cap is tuned', () => {
     expect(readRunLimits({ EXECUTE_SITE_PER_HOUR: '200' }).perIpPerHour).toBe(50)
+  })
+})
+
+describe('missingRunnerConfig', () => {
+  const ready = { NODE_ENV: 'production', JUDGE0_API_KEY: 'test', ARCJET_KEY: 'test' }
+
+  it('reports nothing when the runner and the rate limiter are set', () => {
+    expect(missingRunnerConfig(ready)).toEqual([])
+  })
+
+  it('refuses production runs without the rate limiter key', () => {
+    expect(missingRunnerConfig({ ...ready, ARCJET_KEY: undefined })).toEqual(['ARCJET_KEY'])
+  })
+
+  it('lets local development run without the rate limiter key', () => {
+    expect(
+      missingRunnerConfig({ NODE_ENV: 'development', JUDGE0_API_URL: 'http://localhost:2358' })
+    ).toEqual([])
+  })
+
+  it('reports a missing runner', () => {
+    expect(missingRunnerConfig({ ...ready, JUDGE0_API_KEY: '' })).toEqual([
+      'JUDGE0_API_URL or JUDGE0_API_KEY',
+    ])
   })
 })

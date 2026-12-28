@@ -3,7 +3,13 @@
 
 import arcjet, { fixedWindow, tokenBucket } from '@arcjet/next'
 import { type NextRequest, NextResponse } from 'next/server'
-import { clampExecutionLimits, MAX_CODE_BYTES, readRunLimits } from '@/lib/execute-limits'
+import {
+  clampExecutionLimits,
+  MAX_CODE_BYTES,
+  missingRunnerConfig,
+  RUNNER_UNAVAILABLE_MESSAGE,
+  readRunLimits,
+} from '@/lib/execute-limits'
 import {
   getLanguageIdFromMonaco,
   getLanguageName,
@@ -70,6 +76,19 @@ const aj = arcjet({
 })
 
 export async function POST(request: NextRequest): Promise<NextResponse<ExecuteResponse>> {
+  const missing = missingRunnerConfig(process.env)
+  if (missing.length > 0) {
+    console.error(`Code runs are off. Missing env: ${missing.join(', ')}`)
+    return NextResponse.json(
+      {
+        success: false,
+        error: RUNNER_UNAVAILABLE_MESSAGE,
+        status: { id: -1, description: 'Service Unavailable' },
+      },
+      { status: 503 }
+    )
+  }
+
   const decision = await aj.protect(request, { requested: 1, scope: 'execute' })
   if (decision.isDenied()) {
     return NextResponse.json(
@@ -198,8 +217,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ExecuteRe
       return NextResponse.json(
         {
           success: false,
-          error:
-            'Code execution service is not configured. Please check JUDGE0_API_URL and JUDGE0_API_KEY.',
+          error: RUNNER_UNAVAILABLE_MESSAGE,
           status: { id: -1, description: 'Service Unavailable' },
         },
         { status: 503 }

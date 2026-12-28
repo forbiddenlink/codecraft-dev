@@ -11,7 +11,9 @@ export function clampExecutionLimits(
   memoryLimit: unknown
 ): { cpuTimeLimit: number; memoryLimit: number } {
   return {
-    cpuTimeLimit: positive(cpuTimeLimit) ? Math.min(cpuTimeLimit, MAX_CPU_TIME_SECONDS) : MAX_CPU_TIME_SECONDS,
+    cpuTimeLimit: positive(cpuTimeLimit)
+      ? Math.min(cpuTimeLimit, MAX_CPU_TIME_SECONDS)
+      : MAX_CPU_TIME_SECONDS,
     memoryLimit: positive(memoryLimit) ? Math.min(memoryLimit, MAX_MEMORY_KB) : MAX_MEMORY_KB,
   }
 }
@@ -20,7 +22,12 @@ export function clampExecutionLimits(
 // with headroom for everyone pressing Run at the same moment.
 export const DEFAULT_RUN_LIMITS = { perIpPerMinute: 30, perIpBurst: 60, sitePerHour: 600 } as const
 
-export type RunLimits = { perIpPerMinute: number; perIpBurst: number; perIpPerHour: number; sitePerHour: number }
+export type RunLimits = {
+  perIpPerMinute: number
+  perIpBurst: number
+  perIpPerHour: number
+  sitePerHour: number
+}
 
 // Without a login, one script on one IP looks the same as a classroom on one IP. The per-IP hourly
 // cap keeps any single IP to a quarter of the site cap, so no one IP can lock everyone else out.
@@ -40,8 +47,23 @@ export function readRunLimits(env: Record<string, string | undefined>): RunLimit
   }
   const ceiling = Math.max(1, Math.floor(base.sitePerHour / 2))
   const perIpPerHour = Math.min(
-    envInt(env.EXECUTE_PER_IP_PER_HOUR, Math.max(1, Math.floor(base.sitePerHour / PER_IP_SHARE_OF_SITE))),
+    envInt(
+      env.EXECUTE_PER_IP_PER_HOUR,
+      Math.max(1, Math.floor(base.sitePerHour / PER_IP_SHARE_OF_SITE))
+    ),
     ceiling
   )
   return { ...base, perIpPerHour }
+}
+
+// Shown to players, so it names no env var. The route logs the operator detail.
+export const RUNNER_UNAVAILABLE_MESSAGE = 'Running code is unavailable right now. Try again later.'
+
+// Arcjet lets every request through when its key is missing, so a production deploy without
+// ARCJET_KEY would run code with no rate limit. Name what is missing so the route can refuse.
+export function missingRunnerConfig(env: Record<string, string | undefined>): string[] {
+  const missing: string[] = []
+  if (!env.JUDGE0_API_URL && !env.JUDGE0_API_KEY) missing.push('JUDGE0_API_URL or JUDGE0_API_KEY')
+  if (env.NODE_ENV === 'production' && !env.ARCJET_KEY) missing.push('ARCJET_KEY')
+  return missing
 }
