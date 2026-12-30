@@ -97,13 +97,13 @@ export default function EditorOverlay() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2, ease: [0.33, 1, 0.68, 1] }}
-          className="absolute inset-8 panel overflow-hidden md:left-[25rem]"
+          className="absolute inset-3 panel overflow-hidden sm:inset-8 md:left-[25rem]"
           style={{ zIndex: 1000 }}
         >
           <div className="h-full flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3 bg-elevated border-b border-[rgb(var(--border-subtle))]">
-              <h2 className="text-h4">Code Editor</h2>
+            <div className="flex items-center justify-between gap-2 px-3 py-3 bg-elevated border-b border-[rgb(var(--border-subtle))] sm:px-5">
+              <h2 className="sr-only sm:not-sr-only sm:text-h4">Code Editor</h2>
 
               {/* Language tabs */}
               <div className="flex gap-1">
