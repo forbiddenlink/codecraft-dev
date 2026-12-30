@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.3...v1.5.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* **editor:** keep Close reachable on phones ([#214](https://github.com/forbiddenlink/codecraft-dev/issues/214)) ([c677fdb](https://github.com/forbiddenlink/codecraft-dev/commit/c677fdb5294a59009a8f2f275d58bb54a7869158))
+
 ## [1.5.3](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.2...v1.5.3) (2026-12-28)
 
 
