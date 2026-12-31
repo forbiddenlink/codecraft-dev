@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.5](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.4...v1.5.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise glob, js-yaml, ws to patched versions ([#216](https://github.com/forbiddenlink/codecraft-dev/issues/216)) ([635923b](https://github.com/forbiddenlink/codecraft-dev/commit/635923bb61030cc1451a1c027293e6cbe92d2808))
+
 ## [1.5.4](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.3...v1.5.4) (2026-12-30)
 
 
