@@ -98,7 +98,7 @@
     "monaco-editor-webpack-plugin": "7.1.1",
     "msw": "2.15.0",
     "next-transpile-modules": "10.0.1",
-    "partykit": "^0.0.115",
+    "partykit": "0.0.115",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "8.3.8",
