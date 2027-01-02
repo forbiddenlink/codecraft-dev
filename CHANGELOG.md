@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.7](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.6...v1.5.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** raise the glob floor to the patched major 15 ([#224](https://github.com/forbiddenlink/codecraft-dev/issues/224)) ([f8ac431](https://github.com/forbiddenlink/codecraft-dev/commit/f8ac4315ab631261610d1c407be520b979c7fa82))
+
 ## [1.5.6](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.5...v1.5.6) (2027-01-02)
 
 
