@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.6](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.5...v1.5.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** raise stale minimatch security floor ([#222](https://github.com/forbiddenlink/codecraft-dev/issues/222)) ([f0ebf5f](https://github.com/forbiddenlink/codecraft-dev/commit/f0ebf5fe6131f5fcad9d02c8fe74ea1762cd2d53))
+
 ## [1.5.5](https://github.com/forbiddenlink/codecraft-dev/compare/v1.5.4...v1.5.5) (2026-12-31)
 
 
